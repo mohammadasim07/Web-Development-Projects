@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>EMI Calculator</h2>
+
+        <input type = "number" id = "loan" placeholder = "Loan Amount">
+        <input type = "number" id = "rate" placeholder="Interest Rate (%)">
+        <input type = "number" id = "time" placeholder="Time (Years)">
+
+        <button onclick="calculateEMI()">Calculate EMI</button>
+
+        <div class = "result" id = "result"></div>
+
+    </div>
+    <script src = "script.js"></script>
+</body>
+</html>
