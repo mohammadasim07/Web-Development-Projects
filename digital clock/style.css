@@ -1,0 +1,18 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: black;
+}
+
+.clock {
+    color: rgb(228, 100, 8);
+    font-size: 50px;
+    border: 3px solid rgb(243, 145, 8);
+    padding: 20px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgb(156, 102, 32);
+}
