@@ -1,0 +1,101 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: var(--storm-space-8);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.stepButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--storm-space-1);
+  background: none;
+  border: none;
+  cursor: default;
+  padding: var(--storm-space-1);
+  min-width: 80px;
+}
+
+.stepButton.clickable {
+  cursor: pointer;
+}
+
+.circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--storm-text-sm);
+  font-weight: var(--storm-weight-semibold);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--storm-glass-border);
+  background: var(--storm-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--storm-text-tertiary);
+  box-shadow: var(--storm-glass-shadow);
+}
+
+.circle.active {
+  border-color: transparent;
+  background: var(--storm-gradient-accent);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+  transform: scale(1.1);
+}
+
+.circle.completed {
+  border-color: transparent;
+  background: var(--storm-success);
+  color: #fff;
+  box-shadow: var(--storm-glow-success);
+}
+
+.label {
+  font-size: var(--storm-text-xs);
+  font-weight: var(--storm-weight-medium);
+  color: var(--storm-text-tertiary);
+  transition: color var(--storm-duration-normal);
+  white-space: nowrap;
+}
+
+.label.activeLabel {
+  background: var(--storm-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: var(--storm-weight-bold);
+}
+
+.label.completedLabel {
+  color: var(--storm-success);
+}
+
+.connector {
+  width: 48px;
+  height: 2px;
+  background: var(--storm-glass-border);
+  margin: 0 var(--storm-space-1);
+  margin-bottom: 20px;
+  transition: background 0.35s ease;
+}
+
+.connector.completedConnector {
+  background: var(--storm-success);
+}
+
+@media (max-width: 640px) {
+  .connector { width: 24px; }
+  .stepButton { min-width: 60px; }
+  .label { font-size: 0.65rem; }
+}

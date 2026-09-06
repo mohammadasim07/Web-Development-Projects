@@ -1,0 +1,39 @@
+.container {
+  background: var(--storm-glass-bg);
+  backdrop-filter: blur(var(--storm-glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--storm-glass-blur)) saturate(180%);
+  border: 1px solid var(--storm-glass-border);
+  border-radius: var(--storm-radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--storm-glass-shadow);
+  transition: all 0.3s ease;
+}
+
+.container:hover {
+  background: var(--storm-glass-bg-hover);
+  border-color: var(--storm-glass-border-hover);
+  box-shadow: var(--storm-glass-shadow-hover);
+}
+
+.header {
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--storm-text-primary);
+  font-size: var(--storm-text-sm);
+}
+
+.chartWrapper {
+  height: 300px;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: var(--storm-text-tertiary);
+  font-size: var(--storm-text-sm);
+}

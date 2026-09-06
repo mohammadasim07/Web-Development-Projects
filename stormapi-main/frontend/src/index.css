@@ -1,0 +1,410 @@
+/* ══════════════════════════════════════════════════════════
+   StormAPI Design System
+   CSS Custom Properties, Reset, Typography, Theming, Glassmorphism
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Reset ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Light Mode Tokens (default) ───────────────────────── */
+:root {
+  /* Background */
+  --storm-bg-primary: #f8f9fb;
+  --storm-bg-secondary: #ffffff;
+  --storm-bg-tertiary: #f1f3f5;
+  --storm-bg-elevated: #ffffff;
+  --storm-bg-secondary-translucent: rgba(255, 255, 255, 0.85);
+
+  /* Text */
+  --storm-text-primary: #111827;
+  --storm-text-secondary: #6b7280;
+  --storm-text-tertiary: #9ca3af;
+  --storm-text-inverse: #f9fafb;
+
+  /* Border */
+  --storm-border-primary: #e5e7eb;
+  --storm-border-secondary: #f3f4f6;
+  --storm-border-focus: #3b82f6;
+
+  /* Accent */
+  --storm-accent-primary: #3b82f6;
+  --storm-accent-primary-hover: #2563eb;
+  --storm-accent-primary-subtle: rgba(59, 130, 246, 0.1);
+
+  /* Semantic */
+  --storm-success: #16a34a;
+  --storm-success-subtle: rgba(22, 163, 74, 0.1);
+  --storm-warning: #d97706;
+  --storm-warning-subtle: rgba(217, 119, 6, 0.1);
+  --storm-error: #dc2626;
+  --storm-error-subtle: rgba(220, 38, 38, 0.1);
+  --storm-info: #2563eb;
+  --storm-info-subtle: rgba(37, 99, 235, 0.1);
+
+  /* HTTP Method Colors (theme-invariant) */
+  --storm-method-get: #16a34a;
+  --storm-method-post: #2563eb;
+  --storm-method-put: #d97706;
+  --storm-method-delete: #dc2626;
+  --storm-method-patch: #7c3aed;
+  --storm-method-head: #6b7280;
+  --storm-method-options: #6b7280;
+
+  /* Chart Palette */
+  --storm-chart-1: #3b82f6;
+  --storm-chart-2: #8b5cf6;
+  --storm-chart-3: #06b6d4;
+  --storm-chart-4: #f59e0b;
+  --storm-chart-5: #ef4444;
+  --storm-chart-6: #10b981;
+
+  /* Overlay */
+  --storm-overlay: rgba(0, 0, 0, 0.4);
+
+  /* Typography */
+  --storm-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --storm-font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --storm-text-xs: 0.75rem;
+  --storm-text-sm: 0.875rem;
+  --storm-text-base: 1rem;
+  --storm-text-lg: 1.125rem;
+  --storm-text-xl: 1.25rem;
+  --storm-text-2xl: 1.5rem;
+  --storm-text-3xl: 2rem;
+  --storm-weight-regular: 400;
+  --storm-weight-medium: 500;
+  --storm-weight-semibold: 600;
+  --storm-weight-bold: 700;
+  --storm-leading-tight: 1.25;
+  --storm-leading-normal: 1.5;
+  --storm-leading-relaxed: 1.75;
+
+  /* Spacing (4px base) */
+  --storm-space-1: 0.25rem;
+  --storm-space-2: 0.5rem;
+  --storm-space-3: 0.75rem;
+  --storm-space-4: 1rem;
+  --storm-space-5: 1.25rem;
+  --storm-space-6: 1.5rem;
+  --storm-space-8: 2rem;
+  --storm-space-10: 2.5rem;
+  --storm-space-12: 3rem;
+  --storm-space-16: 4rem;
+
+  /* Border Radius */
+  --storm-radius-sm: 4px;
+  --storm-radius-md: 8px;
+  --storm-radius-lg: 12px;
+  --storm-radius-xl: 16px;
+  --storm-radius-full: 9999px;
+
+  /* Shadows */
+  --storm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --storm-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --storm-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --storm-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --storm-shadow-glow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+
+  /* Animation */
+  --storm-duration-fast: 100ms;
+  --storm-duration-normal: 200ms;
+  --storm-duration-slow: 300ms;
+  --storm-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --storm-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --storm-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --storm-navbar-height: 64px;
+
+  /* ── Glassmorphism Tokens ── */
+  --storm-glass-bg: rgba(255, 255, 255, 0.65);
+  --storm-glass-bg-hover: rgba(255, 255, 255, 0.78);
+  --storm-glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --storm-glass-blur: 20px;
+  --storm-glass-border: rgba(255, 255, 255, 0.35);
+  --storm-glass-border-hover: rgba(255, 255, 255, 0.55);
+  --storm-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  --storm-glass-shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.1);
+  --storm-glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+  /* ── Gradient Mesh Background ── */
+  --storm-mesh-gradient: 
+    radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+
+  /* ── Accent Glow ── */
+  --storm-glow-primary: 0 0 20px rgba(59, 130, 246, 0.25);
+  --storm-glow-success: 0 0 20px rgba(22, 163, 74, 0.25);
+  --storm-glow-error: 0 0 20px rgba(220, 38, 38, 0.25);
+  --storm-glow-warning: 0 0 20px rgba(217, 119, 6, 0.25);
+
+  /* ── Gradient Text ── */
+  --storm-gradient-text: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+  --storm-gradient-accent: linear-gradient(135deg, #3b82f6, #6366f1);
+  --storm-gradient-warm: linear-gradient(135deg, #f59e0b, #ef4444);
+
+  /* ── Enhanced Shadows ── */
+  --storm-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --storm-shadow-glass-hover: 0 20px 60px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* ── Navbar Glass ── */
+  --storm-navbar-glass-bg: rgba(255, 255, 255, 0.72);
+  --storm-navbar-glass-border: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Dark Mode Tokens ──────────────────────────────────── */
+[data-theme="dark"] {
+  /* Background */
+  --storm-bg-primary: #0f1117;
+  --storm-bg-secondary: #1a1d26;
+  --storm-bg-tertiary: #242731;
+  --storm-bg-elevated: #1e2130;
+  --storm-bg-secondary-translucent: rgba(26, 29, 38, 0.85);
+
+  /* Text */
+  --storm-text-primary: #f0f0f5;
+  --storm-text-secondary: #8b8fa3;
+  --storm-text-tertiary: #5a5e72;
+  --storm-text-inverse: #111827;
+
+  /* Border */
+  --storm-border-primary: #2e3140;
+  --storm-border-secondary: #232636;
+  --storm-border-focus: #3b82f6;
+
+  /* Accent */
+  --storm-accent-primary: #4f8ff7;
+  --storm-accent-primary-hover: #6ba3fa;
+  --storm-accent-primary-subtle: rgba(79, 143, 247, 0.12);
+
+  /* Semantic */
+  --storm-success: #22c55e;
+  --storm-success-subtle: rgba(34, 197, 94, 0.12);
+  --storm-warning: #f59e0b;
+  --storm-warning-subtle: rgba(245, 158, 11, 0.12);
+  --storm-error: #ef4444;
+  --storm-error-subtle: rgba(239, 68, 68, 0.12);
+  --storm-info: #3b82f6;
+  --storm-info-subtle: rgba(59, 130, 246, 0.12);
+
+  /* Overlay */
+  --storm-overlay: rgba(0, 0, 0, 0.6);
+
+  /* Shadows (darker for dark mode) */
+  --storm-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --storm-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --storm-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --storm-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+
+  /* ── Glassmorphism Tokens (Dark) ── */
+  --storm-glass-bg: rgba(255, 255, 255, 0.05);
+  --storm-glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --storm-glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --storm-glass-blur: 24px;
+  --storm-glass-border: rgba(255, 255, 255, 0.08);
+  --storm-glass-border-hover: rgba(255, 255, 255, 0.15);
+  --storm-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --storm-glass-shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --storm-glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* ── Gradient Mesh Background (Dark) ── */
+  --storm-mesh-gradient: 
+    radial-gradient(ellipse at 20% 50%, rgba(79, 143, 247, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+
+  /* ── Accent Glow (Dark) ── */
+  --storm-glow-primary: 0 0 30px rgba(79, 143, 247, 0.3);
+  --storm-glow-success: 0 0 30px rgba(34, 197, 94, 0.3);
+  --storm-glow-error: 0 0 30px rgba(239, 68, 68, 0.3);
+  --storm-glow-warning: 0 0 30px rgba(245, 158, 11, 0.3);
+
+  /* ── Gradient Text (Dark) ── */
+  --storm-gradient-text: linear-gradient(135deg, #4f8ff7, #a78bfa, #22d3ee);
+  --storm-gradient-accent: linear-gradient(135deg, #4f8ff7, #818cf8);
+
+  /* ── Enhanced Shadows (Dark) ── */
+  --storm-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --storm-shadow-glass-hover: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  /* ── Navbar Glass (Dark) ── */
+  --storm-navbar-glass-bg: rgba(15, 17, 23, 0.75);
+  --storm-navbar-glass-border: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Reduced Motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --storm-duration-fast: 0ms;
+    --storm-duration-normal: 0ms;
+    --storm-duration-slow: 0ms;
+  }
+}
+
+/* ── Global Styles ─────────────────────────────────────── */
+html {
+  font-family: var(--storm-font-sans);
+  font-size: 16px;
+  line-height: var(--storm-leading-normal);
+  color: var(--storm-text-primary);
+  background-color: var(--storm-bg-primary);
+  background-image: var(--storm-mesh-gradient);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--storm-duration-normal) var(--storm-ease-default),
+    color var(--storm-duration-normal) var(--storm-ease-default);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Focus Ring ────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--storm-border-focus);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Skip Link ─────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  padding: var(--storm-space-2) var(--storm-space-4);
+  background: var(--storm-accent-primary);
+  color: #fff;
+  font-size: var(--storm-text-sm);
+  font-weight: var(--storm-weight-medium);
+  z-index: 10000;
+  border-radius: 0 0 var(--storm-radius-md) 0;
+  transition: top var(--storm-duration-fast) var(--storm-ease-default);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--storm-glass-border);
+  border-radius: var(--storm-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--storm-glass-border-hover);
+}
+
+/* ── Typography Utilities ──────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--storm-weight-semibold);
+  line-height: var(--storm-leading-tight);
+  color: var(--storm-text-primary);
+}
+
+a {
+  color: var(--storm-accent-primary);
+  text-decoration: none;
+  transition: color var(--storm-duration-fast) var(--storm-ease-default);
+}
+
+a:hover {
+  color: var(--storm-accent-primary-hover);
+}
+
+code {
+  font-family: var(--storm-font-mono);
+  font-size: 0.9em;
+  padding: 0.15em 0.4em;
+  background: var(--storm-bg-tertiary);
+  border-radius: var(--storm-radius-sm);
+}
+
+/* ── Selection ─────────────────────────────────────────── */
+::selection {
+  background: var(--storm-accent-primary);
+  color: #fff;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Glassmorphism Utility Classes
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Gradient Text Utility ── */
+.storm-gradient-text {
+  background: var(--storm-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass Surface Utility ── */
+.storm-glass {
+  background: var(--storm-glass-bg);
+  backdrop-filter: blur(var(--storm-glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--storm-glass-blur)) saturate(180%);
+  border: 1px solid var(--storm-glass-border);
+  box-shadow: var(--storm-glass-shadow);
+}
+
+/* ── Shimmer Loading Effect ── */
+@keyframes storm-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.storm-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--storm-glass-bg) 25%,
+    var(--storm-glass-bg-hover) 50%,
+    var(--storm-glass-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: storm-shimmer 2s ease-in-out infinite;
+}
+
+/* ── Floating Glow Keyframe ── */
+@keyframes storm-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ── Pulse Ring ── */
+@keyframes storm-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(79, 143, 247, 0.4); }
+  70% { box-shadow: 0 0 0 12px rgba(79, 143, 247, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(79, 143, 247, 0); }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --storm-glass-blur: 16px;
+  }
+}

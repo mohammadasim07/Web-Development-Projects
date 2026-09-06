@@ -1,0 +1,247 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--storm-space-6);
+  max-width: 1280px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: var(--storm-text-2xl);
+  font-weight: var(--storm-weight-bold);
+  background: var(--storm-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.searchInput {
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--storm-radius-lg);
+  border: 1px solid var(--storm-glass-border);
+  background: var(--storm-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--storm-text-primary);
+  font-size: var(--storm-text-xs);
+  width: 240px;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: var(--storm-accent-primary);
+  box-shadow: var(--storm-glow-primary);
+}
+
+.createBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--storm-radius-lg);
+  background: var(--storm-gradient-accent);
+  color: white;
+  border: none;
+  font-size: var(--storm-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.createBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.45);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .headerActions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .searchInput {
+    width: 100%;
+  }
+}
+
+/* ── Modal ──────────────────────────────────────────────── */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: var(--storm-glass-bg-strong);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid var(--storm-glass-border);
+  border-radius: var(--storm-radius-xl);
+  padding: 1.75rem;
+  width: 440px;
+  max-width: 90vw;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+}
+
+.modalTitle {
+  font-size: var(--storm-text-base);
+  font-weight: 600;
+  background: var(--storm-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 1.25rem;
+}
+
+.formGroup {
+  margin-bottom: 1rem;
+}
+
+.formLabel {
+  display: block;
+  font-size: var(--storm-text-xs);
+  font-weight: 500;
+  color: var(--storm-text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--storm-radius-lg);
+  border: 1px solid var(--storm-glass-border);
+  background: var(--storm-glass-bg);
+  color: var(--storm-text-primary);
+  font-size: var(--storm-text-xs);
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.formInput:focus {
+  border-color: var(--storm-accent-primary);
+  box-shadow: var(--storm-glow-primary);
+}
+
+.formTextarea {
+  min-height: 90px;
+  resize: vertical;
+  font-family: var(--storm-font-sans);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.cancelBtn {
+  padding: 0.6rem 1rem;
+  border-radius: var(--storm-radius-lg);
+  border: 1px solid var(--storm-glass-border);
+  background: var(--storm-glass-bg);
+  color: var(--storm-text-secondary);
+  font-size: var(--storm-text-xs);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelBtn:hover {
+  background: var(--storm-glass-bg-hover);
+  color: var(--storm-text-primary);
+}
+
+.saveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--storm-radius-lg);
+  background: var(--storm-gradient-accent);
+  color: white;
+  border: none;
+  font-size: var(--storm-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+/* ── Confirm Dialog ─────────────────────────────────────── */
+
+.confirmText {
+  font-size: var(--storm-text-xs);
+  color: var(--storm-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.confirmDanger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--storm-radius-lg);
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: white;
+  border: none;
+  font-size: var(--storm-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+}
+
+/* ── Error ──────────────────────────────────────────────── */
+
+.errorBanner {
+  padding: 0.75rem 1rem;
+  border-radius: var(--storm-radius-lg);
+  background: var(--storm-error-subtle);
+  color: var(--storm-error);
+  font-size: var(--storm-text-xs);
+  margin-bottom: 1rem;
+  border: 1px solid var(--storm-error);
+}
